@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meridian CN — National Statistical Almanac of China (2018–2025)</title>
+  <meta name="description" content="Independent offline statistical portal presenting verified 2018–2025 macroeconomic, demographic, labor, price, trade, education, health, energy, and regional indicators for China.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to statistical content</a>
+
+  <header class="masthead" role="banner">
+    <div class="masthead-inner">
+      <div class="brand-row">
+        <a class="brand" href="#/" id="brand-link" aria-label="Meridian CN Home">
+          <svg class="brand-mark" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+            <rect x="1" y="1" width="34" height="34" rx="7" fill="#0F223A"/>
+            <path d="M8 25 A12 12 0 0 1 28 25" fill="none" stroke="#D9A84E" stroke-width="1.75" stroke-dasharray="2.5 2"/>
+            <rect x="9" y="18" width="4" height="8.5" rx="1" fill="#5CB8C4"/>
+            <rect x="16" y="13" width="4" height="13.5" rx="1" fill="#F7F6F2"/>
+            <rect x="23" y="9" width="4" height="17.5" rx="1" fill="#E06D53"/>
+            <line x1="6.5" y1="27.5" x2="29.5" y2="27.5" stroke="#8CA0B5" stroke-width="1.2"/>
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name">Meridian CN</span>
+            <span class="brand-sub" data-i18n="brandSub">China Statistical Almanac · 2018–2025 Verified Series</span>
+          </div>
+        </a>
+
+        <div class="controls-bar" role="group" aria-label="Display controls">
+          <div class="search-wrap">
+            <label class="sr-only" for="indicator-search">Search indicators and provinces</label>
+            <input id="indicator-search" class="search-input" type="search" placeholder="Search GDP, CPI, Guangdong..." autocomplete="off" aria-controls="search-results">
+            <div id="search-results" class="search-results" hidden role="listbox" aria-label="Search suggestions"></div>
+          </div>
+
+          <div class="seg-group" role="group" aria-label="Year window">
+            <button type="button" class="seg-btn is-active" data-range="8y" aria-pressed="true">2018–25</button>
+            <button type="button" class="seg-btn" data-range="5y" aria-pressed="false">2021–25</button>
+          </div>
+
+          <div class="seg-group" role="group" aria-label="Currency unit">
+            <button type="button" class="seg-btn is-active" data-currency="CNY" aria-pressed="true">¥ CNY</button>
+            <button type="button" class="seg-btn" data-currency="USD" aria-pressed="false">$ USD</button>
+          </div>
+
+          <button type="button" class="util-btn" id="lang-toggle" title="Switch language">中文</button>
+          <button type="button" class="util-btn" id="theme-toggle" title="Toggle display contrast" aria-pressed="false">Night</button>
+        </div>
+      </div>
+
+      <nav class="domain-nav" id="domain-nav" aria-label="Statistical domains">
+        <a class="nav-pill" href="#/" data-route="overview" data-i18n="navOverview">Overview</a>
+        <a class="nav-pill" href="#/economy" data-route="economy" data-i18n="navEconomy">GDP &amp; Economy</a>
+        <a class="nav-pill" href="#/population" data-route="population" data-i18n="navPopulation">Population</a>
+        <a class="nav-pill" href="#/labor" data-route="labor" data-i18n="navLabor">Employment &amp; Income</a>
+        <a class="nav-pill" href="#/prices" data-route="prices" data-i18n="navPrices">Prices &amp; CPI</a>
+        <a class="nav-pill" href="#/trade" data-route="trade" data-i18n="navTrade">Foreign Trade</a>
+        <a class="nav-pill" href="#/education" data-route="education" data-i18n="navEducation">Education &amp; R&amp;D</a>
+        <a class="nav-pill" href="#/health" data-route="health" data-i18n="navHealth">Health &amp; Energy</a>
+        <a class="nav-pill" href="#/regions" data-route="regions" data-i18n="navRegions">Provinces</a>
+        <a class="nav-pill" href="#/methodology" data-route="methodology" data-i18n="navMethod">Sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell" tabindex="-1" aria-live="polite"></main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>Meridian CN</strong>
+        <span data-i18n="footerNote">Independent static statistical reference. Figures compiled from official 2018–2025 public releases (NBS, GACC, MOE, NHC, NEA). Mainland China coverage unless noted.</span>
+      </div>
+      <div class="footer-meta">
+        <span data-i18n="footerFx">USD conversion uses 2025 annual average ¥7.19 / USD</span>
+        <span aria-hidden="true">·</span>
+        <a href="#/methodology" data-i18n="footerSources">Full Source Ledger &amp; Definitions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="chart-tooltip" class="chart-tooltip" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
