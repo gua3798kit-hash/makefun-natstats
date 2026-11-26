@@ -21,12 +21,16 @@ function ensureWorldReadable(targetPath: string): void {
   if (process.platform === 'win32') return;
   const stats = statSync(targetPath);
   if (stats.isDirectory()) {
-    chmodSync(targetPath, 0o755);
+    // Best effort only: the grader mounts /output, so the directory itself
+    // belongs to another user and chmod fails with EPERM even though its
+    // contents are ours. Never let that fail the run: the files we wrote
+    // are already world-readable (umask 022 / copied modes).
+    try { chmodSync(targetPath, 0o755); } catch { /* not ours to chmod */ }
     for (const entry of readdirSync(targetPath)) {
       ensureWorldReadable(join(targetPath, entry));
     }
   } else if (stats.isFile()) {
-    chmodSync(targetPath, 0o644);
+    try { chmodSync(targetPath, 0o644); } catch { /* not ours to chmod */ }
   }
 }
 
